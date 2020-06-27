@@ -10,7 +10,7 @@ Estas definições foram feitas manualmente no código run.py .
 
 O cálculo dos nós foi feito utilizando a seguinte equação, onde n é o grau do polinômio de interpolação: 
 
-![equation](https://bit.ly/3dB497j)
+![equation](http://www.sciweavers.org/tex2img.php?eq=%20x_{i}%20%3D%20%20\frac{1}{2}(a%2Bb)%20%2B%20\frac{1}{2}(b-a)cos(%20\frac{2i-1}{2n}%20%20\pi%20),%20%20%20i%20%3D%201,2,%20...,%20n%2B1&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
 
 E ele pode ser encontrado no código Remez.ṕy na função "find_chebyshev_nodes(self)", onde é definido o intervalo para o loop de 0 a n+1 e para cada valor é calculado o respecito nó Chebyshev.
 
@@ -18,7 +18,7 @@ E ele pode ser encontrado no código Remez.ṕy na função "find_chebyshev_node
 
 Tendo os nós Chebyshev, falta encontrar os coeficientes do polinômio e o valor do erro E. Para isso, utilizamos o seguinte sistema:
 
-![equation](https://bit.ly/3eHmwc7)
+![equation](http://www.sciweavers.org/tex2img.php?eq=b_{0}%20%2B%20b_{1}%20x^{1}_{i}%20%2B%20...%20%2B%20b_{n}%20x^{n}_{i}%20%2B%20(-1)^{i}%20E%20%3D%20f(x_{i}),%20%20%20i%20%3D%200,%201,%20...%20,%20n%2B1&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
 
 No código, isto é feito pela função "enforce_oscillation_criteria(self, chebyshev_nodes, E)" do arquivo Remez.py. A computação do resultado do sistema é feita através da conversão da equação para um sistema de matriz, onde "matrix_a" é formada pelo lado esquerdo da equação (sem os coeficientes b) e "matrix_b" é formada pelo cálculo de f(x) para cada um dos nós Chebyshev. Depois de montadas as duas matrizes, é encontrado a matriz resultado (coeficientes b + erro E) através da função "linalg.solve()".
 
