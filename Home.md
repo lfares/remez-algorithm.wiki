@@ -10,7 +10,7 @@ Estas definições foram feitas manualmente no código run.py .
 
 O cálculo dos nós foi feito utilizando a seguinte equação, onde n é o grau do polinômio de interpolação: 
 
-![equation](http://www.sciweavers.org/tex2img.php?eq=%20x_{i}%20%3D%20%20\frac{1}{2}(a%2Bb)%20%2B%20\frac{1}{2}(b-a)cos(%20\frac{2i-1}{2n}%20%20\pi%20),%20%20%20i%20%3D%201,2,%20...,%20n%2B1&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0)
+![equation1]
 
 E ele pode ser encontrado no código Remez.ṕy na função "find_chebyshev_nodes(self)", onde é definido o intervalo para o loop de 0 a n+1 e para cada valor é calculado o respecito nó Chebyshev.
 
@@ -35,3 +35,5 @@ Encontrando o polinômio, falta testar se a aproximação está correta com a fu
 O segundo passo, segundo este [site](https://valelab4.ucsf.edu/svn/3rdpartypublic/boost/libs/math/doc/sf_and_dist/html/math_toolkit/backgrounders/remez.html), seria encontrar novos pontos de controle (já que os encontrados no primeiro passo supostamente não estão localizados nos pontos extremos da função de erro). Em seguida, os passos 1 e 2 se repetem até que seja satisfita a condição para a aproximação.
 
 Este segundo passo e o loop não estão implementados porque não conseguimos entender como é feito o cálculo destes novos pontos e qual é a condição de parada do loop entre os passos 1 e 2.
+
+[equation1]: http://chart.apis.google.com/chart?cht=tx&chl=x_{i}=\frac{1}{2}(a%2Bb)+\frac{1}{2}(b-a)cos(\frac{2i-1}{2n}\pi),i=0,1,...,n%2B1
